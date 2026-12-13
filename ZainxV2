@@ -3,7 +3,7 @@ local library = loadstring(game:HttpGet("https://raw.githubusercontent.com/zaini
 local player = game.Players.LocalPlayer
 local displayName = player.DisplayName or player.Name
 
-local Window = Library:AddWindow("Zainx Hub| welcome " .. DisplayName, {
+local window = library:AddWindow("Zainx Hub| welcome " .. DisplayName, {
     main_color = Color3.fromRGB(180, 150, 220),
     min_size = Vector2.new(750, 500),
     can_resize = false,
@@ -303,7 +303,7 @@ local function activateAllFood()
     for _, item in ipairs(itemList) do
         local character = player.Character
         local backpack = player:FindFirstChild("Backpack")
-        
+
         local tool = (character and character:FindFirstChild(item)) or (backpack and backpack:FindFirstChild(item))
         if tool then
             local eventName = formatEventName(item)
@@ -1034,7 +1034,7 @@ AutoRebirt:AddButton("Usar Lift Seleccionado", function()
     elseif selectedLift == "Jungle Lift" then
         hrp.CFrame = CFrame.new(-8652.8672, 29.2667, 2089.2617, 1, 0, 0, 0, 1, 0, 0, 0, 1)
     end
-    
+
     task.wait(0.2)
     local VirtualInputManager = game:GetService("VirtualInputManager")
     VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game)
@@ -1143,7 +1143,7 @@ AutoRebirt:AddSwitch("bloquear posición 🚫", function(Value)
     else
         lockRunning = false
         savedLockCFrame = nil
-        
+
         if lockConnection then
             lockConnection:Disconnect()
             lockConnection = nil
@@ -1246,7 +1246,7 @@ local function calculateLocalPlayerDamage()
     local strength = Player:FindFirstChild("leaderstats") and Player.leaderstats:FindFirstChild("Strength")
     if not strength then return 0 end
 
-    local baseDamage = strength.Value * 0.1 
+    local baseDamage = strength.Value * 0.1
     local wildCount = countEquipped(Player, "Wild Wizard")
     local wildBonus = wildCount * 0.33
     wildWizardLabel.Text = "Wild Wizard equipped: "..wildCount.." ("..FormatDisplay(baseDamage*wildBonus).." bonus)"
@@ -1491,7 +1491,6 @@ local eatConnection = nil
 Gift:AddSwitch(" Auto Eat Everything", function(state)
     autoEat = state
     if state then
-        
         eatConnection = task.spawn(function()
             while autoEat do
                 activateAllFood()
